@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+      - name: Montar
+        run: npm run build
+        env:
+          CI: "false"
+  segredos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Procurar chaves no código
+        run: |
+          if git grep -nIE '(sk_live_|rk_live_|ghp_[A-Za-z0-9]{36}|github_pat_|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|nvapi-[A-Za-z0-9_-]{20}|-----BEGIN [A-Z ]*PRIVATE KEY)' -- . ':(exclude).github' ; then
+            echo "::error::há uma chave no código"; exit 1
+          fi
