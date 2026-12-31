@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Bt, Capa, Chamada } from "@/components/site/pecas";
+import { MATERIAIS } from "@/lib/site";
+export const metadata: Metadata = { title: "Materiais", description: "As pastas de apoio do LTD sobre currículo, inteligência artificial e segurança.", alternates: { canonical: "/materiais" } };
+export default function Pagina() { return <><Capa titulo="Materiais do laboratório">Três pastas abertas no Google Drive, reunidas pela turma que começou o projeto. Não é preciso pedir acesso.</Capa><section className="secao"><div className="dentro grid gap-24">{MATERIAIS.map((m, i) => <article key={m.id} id={m.id} className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-2"><div className={`relative aspect-[4/3] overflow-hidden rounded-[32px] ${i % 2 ? "lg:order-2" : ""}`} data-sobe><Image src={`/fotos/${m.foto}.webp`} alt="" fill sizes="(max-width: 1024px) 100vw, 580px" className="object-cover" /></div><div><h2 className="h2">{m.nome}</h2><p className="mt-5 text-[19px]">{m.texto}</p><p className="mb-8 mt-3 text-[17px] text-muted">{m.para}</p><Bt href={m.url}>Abrir no Drive</Bt></div></article>)}</div></section><Chamada /></>; }

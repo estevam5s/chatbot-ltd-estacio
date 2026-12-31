@@ -1,0 +1,125 @@
+/* Painel e login no desenho bento (DOCUMENTATION/prompt e dashboard.md). Igual no Ápice, no Nimbo e no Trilho:
+   só as três cores de cada marca mudam. As variáveis redefinidas aqui são as mesmas do @theme, por isso
+   toda tela antiga muda de cor sem trocar de classe. --color-white é a cor do cartão. */
+.painel {
+  color-scheme: dark;
+  --acento: oklch(0.89 0.2 128); --acento-2: oklch(0.74 0.12 300); --acento-texto: var(--acento); --sobre: oklch(0.18 0.02 280);
+  --fundo: oklch(0.155 0.006 280);
+  --color-white: oklch(0.205 0.007 280);
+  --color-ink: oklch(0.965 0.004 280); --color-ink-2: oklch(0.89 0.006 280);
+  --color-slate: oklch(0.77 0.01 280); --color-muted: oklch(0.68 0.012 280); --color-faint: oklch(0.6 0.012 280);
+  --color-line: oklch(0.31 0.009 280); --color-line-2: oklch(0.265 0.008 280); --color-soft: oklch(0.25 0.008 280);
+  --color-ok: oklch(0.83 0.16 152); --color-ok-bg: oklch(0.3 0.06 155);
+  --color-warn: oklch(0.85 0.14 82); --color-warn-bg: oklch(0.31 0.06 75);
+  --color-bad: oklch(0.76 0.15 18); --color-bad-bg: oklch(0.3 0.08 15);
+}
+.painel[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: oklch(0.962 0.004 280);
+  --color-white: #fff;
+  --color-ink: oklch(0.2 0.012 280); --color-ink-2: oklch(0.3 0.012 280);
+  --color-slate: oklch(0.44 0.014 280); --color-muted: oklch(0.5 0.014 280); --color-faint: oklch(0.56 0.012 280);
+  --color-line: oklch(0.905 0.005 280); --color-line-2: oklch(0.94 0.004 280); --color-soft: oklch(0.968 0.004 280);
+  --color-ok: oklch(0.48 0.12 152); --color-ok-bg: oklch(0.95 0.045 152);
+  --color-warn: oklch(0.51 0.12 62); --color-warn-bg: oklch(0.955 0.05 82);
+  --color-bad: oklch(0.51 0.19 20); --color-bad-bg: oklch(0.95 0.03 15);
+}
+.painel[data-marca="chatbot"] { --acento: #d1f470; --acento-2: #8fd3b6; --acento-texto: #d1f470; --sobre: #16240f; }
+.painel[data-tema="claro"][data-marca="chatbot"] { --acento: #b5e354; --acento-2: #2f6f57; --acento-texto: #446a12; --sobre: #16240f;
+  --fundo: #f4f6f1; --color-white: #fff; --color-line: #dfe4dc; --color-line-2: #ebeee8; --color-soft: #f5f7f3; --color-slate: #3f4a47; --color-muted: #586561; --color-faint: #6f7c78; }
+.painel {
+  --color-brand: var(--acento-texto); --color-brand-700: var(--acento-texto); --color-brand-400: var(--acento);
+  --color-brand-200: color-mix(in oklch, var(--acento) 45%, var(--color-white)); --color-brand-50: color-mix(in oklch, var(--acento) 16%, var(--color-white));
+  --color-indigo: var(--color-brand); --color-indigo-700: var(--color-brand-700); --color-indigo-400: var(--color-brand-400);
+  --color-indigo-200: var(--color-brand-200); --color-indigo-50: var(--color-brand-50);
+  background: var(--fundo); color: var(--color-ink); min-height: 100vh; min-height: 100dvh;
+}
+.painel ::selection { background: var(--acento); color: var(--sobre); }
+.painel .btn { border-radius: 999px; }
+.painel .btn-primary { background: var(--acento); color: var(--sobre); font-weight: 600; }
+.painel .btn-primary:hover { background: color-mix(in oklch, var(--acento) 86%, var(--color-ink)); }
+.painel .btn-ghost { background: var(--color-white); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
+.painel .btn-ghost:hover { background: var(--color-soft); box-shadow: inset 0 0 0 1px var(--color-faint); }
+.painel .tbl th { background: var(--color-white); }
+.painel .tbl tbody tr:last-child td { border-bottom: 0; }
+.painel .tbl .num, .painel .tabular { font-family: var(--font-mono); font-size: .95em; letter-spacing: -.02em; }
+.painel .input { background: var(--color-soft); border-radius: 12px; color: var(--color-ink); }
+.painel .input::placeholder { color: var(--color-faint); }
+.painel .input:focus { background: var(--color-white); border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in oklch, var(--acento) 25%, transparent); }
+.painel select.input { appearance: auto; }
+.painel :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.painel dialog { color: var(--color-ink); }
+.painel .rolagem { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+
+@keyframes bento-entra { from { opacity: 0; transform: translateY(14px); } }
+.bento > * { animation: bento-entra .6s cubic-bezier(.22,1,.36,1) both; }
+.bento > :nth-child(2) { animation-delay: .05s; } .bento > :nth-child(3) { animation-delay: .1s; } .bento > :nth-child(4) { animation-delay: .15s; }
+.bento > :nth-child(5) { animation-delay: .2s; } .bento > :nth-child(n+6) { animation-delay: .25s; }
+@keyframes bento-traco { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.bento-traco { animation: bento-traco 1.3s cubic-bezier(.22,1,.36,1) both; }
+
+/* login de duas colunas */
+@keyframes entrar-cartao { from { opacity: 0; transform: scale(.95); } }
+.entrar-cartao { animation: entrar-cartao .5s ease-out both; }
+@keyframes entrar-item { from { opacity: 0; transform: translateY(20px); } }
+.cascata > * { animation: entrar-item .6s cubic-bezier(.2,1.3,.4,1) both; }
+.cascata > :nth-child(1) { animation-delay: .2s; } .cascata > :nth-child(2) { animation-delay: .35s; } .cascata > :nth-child(3) { animation-delay: .5s; }
+.cascata > :nth-child(4) { animation-delay: .65s; } .cascata > :nth-child(5) { animation-delay: .8s; } .cascata > :nth-child(n+6) { animation-delay: .95s; }
+.slide { opacity: 0; transform: translateX(50px); transition: opacity .8s ease-in-out, transform .8s ease-in-out; }
+.slide[data-estado="agora"] { opacity: 1; transform: none; }
+.slide[data-estado="saiu"] { transform: translateX(-50px); }
+@media (prefers-reduced-motion: reduce) {
+  .bento > *, .bento-traco, .entrar-cartao, .cascata > * { animation: none !important; }
+  .slide { transition: opacity .2s; transform: none !important; }
+}
+
+/* ir para (⌘K) */
+@keyframes paleta-abre { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+.paleta[open] { animation: paleta-abre .22s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .paleta[open] { animation: none; } }
+
+/* menu lateral: a largura dele e o recuo do conteúdo usam a mesma medida e a mesma curva, então andam juntos */
+.painel { --menu: 70px; --menu-t: .28s cubic-bezier(.22,1,.36,1); }
+.painel[data-menu="aberto"] { --menu: 246px; }
+.lateral { width: var(--menu); transition: width var(--menu-t); }
+.lat-rot { white-space: nowrap; transition: opacity .2s, transform var(--menu-t); }
+.lat-item { position: relative; display: flex; height: 36px; align-items: center; gap: 12px; margin-bottom: 2px; padding: 0 15px; border-radius: 12px; font-size: 13.5px; font-weight: 500; color: var(--color-slate); transition: background-color .15s, color .15s; }
+.lat-item:hover { background: var(--color-soft); color: var(--color-ink); }
+.lat-item > svg { transition: transform .25s cubic-bezier(.3,1.5,.5,1); }
+.lat-item:hover > svg { transform: scale(1.1); }
+.lat-item[aria-current="page"] { background: color-mix(in oklch, var(--acento) 15%, var(--color-white)); color: var(--color-ink); }
+.lat-item[aria-current="page"] > svg { color: var(--acento-texto); }
+.lat-item[aria-current="page"]::before { content: ""; position: absolute; left: 3px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--acento); }
+.lat-grupo { position: relative; display: flex; height: 26px; align-items: center; margin-top: 8px; padding: 0 15px; font-size: 11.5px; font-weight: 500; color: var(--color-faint); }
+.lateral .lat-grupo::before { content: ""; position: absolute; left: 15px; width: 18px; top: 50%; height: 1px; background: var(--color-line); opacity: 0; transition: opacity .2s; }
+.painel[data-menu="fechado"] .lateral .lat-grupo::before { opacity: 1; }
+.painel[data-menu="fechado"] .lateral .lat-rot { opacity: 0; pointer-events: none; transform: translateX(-6px); }
+.painel[data-menu="fechado"] .lateral .rolagem { scrollbar-width: none; }
+@media (min-width: 1024px) { .corpo { padding-left: calc(var(--menu) + 20px); } .painel[data-pronto] .corpo { transition: padding-left var(--menu-t); } }
+@media (prefers-reduced-motion: reduce) { .painel { --menu-t: 0s; } .lat-item > svg, .lat-rot { transition: none; } }
+
+/* BI: marca do menu, controle deslizante, busca e impressão */
+.lat-marca { box-shadow: inset 0 0 0 1px var(--color-line); }
+.corre { appearance: none; width: 100%; height: 26px; background: none; cursor: grab; }
+.corre::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--acento) var(--p), var(--color-line) var(--p)); }
+.corre::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--acento) var(--p), var(--color-line) var(--p)); }
+.corre::-webkit-slider-thumb { appearance: none; margin-top: -8px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-ink); border: 5px solid var(--color-white); box-shadow: 0 0 0 1px var(--color-line); transition: transform .15s; }
+.corre::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--color-ink); border: 5px solid var(--color-white); }
+.corre:active::-webkit-slider-thumb { transform: scale(1.15); }
+.ir::backdrop { background: rgb(6 6 14 / .6); backdrop-filter: blur(3px); }
+@media print {
+  @page { margin: 12mm; }
+  .painel { --fundo: #fff; --color-white: #fff; --color-ink: #000; --color-line: #ccc; --color-line-2: #ddd; --color-muted: #444; --color-slate: #333; color-scheme: light; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nao-imprime, #topo-flutuante { display: none !important; }
+  .corpo { padding: 0 !important; }
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .bento > * { animation: none !important; break-inside: avoid; }
+  .rolagem { max-height: none !important; overflow: visible !important; }
+}
+@keyframes barra-sobe { from { transform: scaleY(0); } }
+.barra { transform-box: fill-box; transform-origin: bottom; animation: barra-sobe .6s cubic-bezier(.22,1,.36,1) backwards; transition: opacity .15s; }
+@media (prefers-reduced-motion: reduce) { .barra { animation: none; } }
+
+
+/* conversa */
+@keyframes balao { from { opacity: 0; transform: translateY(8px); } } .balao { animation: balao .35s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .balao { animation: none; } }

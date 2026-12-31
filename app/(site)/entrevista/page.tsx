@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Bt, Capa, Chamada } from "@/components/site/pecas";
+import { GRUPOS_TREINO, PERGUNTAS } from "@/lib/treino";
+export const metadata: Metadata = { title: "Treino de entrevista", description: `${PERGUNTAS.length} perguntas comuns de entrevista, com dica, relógio e anotação.`, alternates: { canonical: "/entrevista" } };
+export default function Pagina() { return <><Capa titulo="Treine em voz alta, com o relógio andando" acoes={<><Bt href="/painel/treino">Começar o treino</Bt><Bt href="/guia/entrevista" b>A véspera e o dia</Bt></>} lado={<div className="relative aspect-[4/3] overflow-hidden rounded-[28px]"><Image src="/fotos/conversa.webp" alt="Duas pessoas conversam em uma mesa com notebook" fill sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>}>O painel sorteia uma pergunta, marca o tempo e guarda o que você anotou. Ele não ouve nem avalia a resposta: quem percebe o que faltou é você.</Capa>
+  <section className="secao"><div className="dentro grid gap-16">{GRUPOS_TREINO.map((g) => <div key={g} className="grid gap-6 lg:grid-cols-[.6fr_1.4fr]"><h2 className="h2">{g}</h2><ul className="border-b border-line">{PERGUNTAS.filter((p) => p.grupo === g).map((p) => <li key={p.id} className="border-t border-line py-6"><h3 className="text-[20px] font-semibold">{p.p}</h3><p className="mt-1.5 text-[17px] text-muted">{p.dica}</p></li>)}</ul></div>)}</div></section><Chamada /></>; }

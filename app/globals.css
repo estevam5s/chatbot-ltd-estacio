@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/hanken-grotesk";
+@import "./painel.css";
+@import "./site.css";
+@theme {
+  --font-sans: "Geist Variable", "Helvetica Neue", system-ui, sans-serif; --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #11110d; --color-slate: #525250; --color-muted: #646461; --color-faint: #a1a19d; --color-line: #e6e6e1; --color-line-2: #f0f0ec; --color-soft: #f5f5f2;
+  --color-brand: #4c7516; --color-brand-50: #f1f9e0;
+  --color-ok: #107a3c; --color-ok-bg: #e6f6ec; --color-warn: #8a4b00; --color-warn-bg: #fff4e0; --color-bad: #c0141c; --color-bad-bg: #ffebec;
+}
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { color: var(--color-ink); background: #fff; }
+button { cursor: pointer; }
+.input { outline: none; }

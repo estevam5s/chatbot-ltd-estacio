@@ -1,0 +1,4 @@
+// Fotografa a página inicial por partes, já rolada. PW=... node testes/fotos.mjs url pasta largura [rota]
+import { createRequire } from "node:module"; const { chromium } = createRequire(process.env.PW ?? import.meta.url)("playwright-core"); const [, , U, P, W = "1440", R = "/"] = process.argv, w = Number(W), h = w < 500 ? 812 : 900;
+const b = await chromium.launch({ channel: "chrome" }), p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); await p.route(/sistemas\.estevamsouza/, (r) => r.abort()); await p.goto(U + R); await p.waitForTimeout(1500);
+const t = await p.evaluate(() => document.documentElement.scrollHeight); let i = 0; for (let y = 0; y < t; y += h - 60) { await p.mouse.wheel(0, i ? h - 60 : 0); await p.waitForTimeout(1300); await p.screenshot({ path: `${P}/p${w}-${String(i++).padStart(2, "0")}.png` }); } console.log(i, "fotos"); await b.close();

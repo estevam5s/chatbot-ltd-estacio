@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next"; import { GUIA } from "@/lib/guia"; import { LEGAL } from "@/lib/legal"; import { ROTAS, SITE } from "@/lib/site";
+export default function sitemap(): MetadataRoute.Sitemap { return [...ROTAS, ...GUIA.map((g) => `/guia/${g.id}`), "/legal", ...Object.keys(LEGAL).map((k) => `/legal/${k}`)].map((u) => ({ url: SITE.url + (u === "/" ? "" : u), lastModified: "2026-12-31" })); }

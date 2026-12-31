@@ -1,70 +1,35 @@
-# Getting Started with Create React App
+# Chatbot do LTD
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Robô que entrevista e monta currículo, do LTD Estácio, em Florianópolis. No ar em https://chatbot.ltdestacio.com.br
 
-## Available Scripts
+- **Site:** como funciona, conferência, comparação com a vaga, treino de entrevista, modelos, guia, notícias, materiais, perguntas, projeto, seus dados e contato.
+- **Painel (`/painel`):** conversa guiada, editor com oito modelos, PDF, Word e texto, conferência, candidaturas, carta, treino, leituras e progresso.
+- Sem cadastro, sem banco de dados e sem inteligência artificial. O roteiro foi escrito por pessoas e tudo fica no `localStorage` do navegador.
 
-In the project directory, you can run:
+## Rodar
 
-### `npm start`
+```bash
+npm install
+npm run dev        # http://localhost:9008
+npm run testes     # robô, currículo, dúvidas e dados guardados
+npm run build && npm start
+PW=/pasta/com/playwright-core/x node testes/telas.mjs http://localhost:9008 /pasta/das/fotos
+PW=/pasta/com/playwright-core/x node testes/uso.mjs   # entrevista inteira, baixar, comparar, apagar
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Onde fica cada coisa
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Arquivo | O que tem |
+|---|---|
+| `lib/conversa.ts` | roteiro da entrevista e a conferência de cada resposta |
+| `lib/curriculo.ts` | modelos, notas, Word, texto e leitura de currículo colado |
+| `lib/analise.ts` | comparação com o anúncio |
+| `lib/saber.ts` | respostas de Tirar dúvida |
+| `lib/treino.ts`, `lib/guia.ts` | perguntas de entrevista e leituras |
+| `lib/guardado.ts` | formato do que fica no navegador, com validação |
+| `lib/noticias.ts` | títulos da Agência Brasil, de hora em hora |
+| `lib/legal.ts` | nove documentos legais |
+| `components/telas` | telas do painel; `lib/telas.ts` é o índice delas |
+| `components/abertura.tsx` | gerado por `ferramentas/abertura-animada` |
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+A primeira versão, em React com Prisma, está nas capturas de `doc/`. Fotos do Unsplash. Autores em `AUTORES.md`.

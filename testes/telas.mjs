@@ -1,0 +1,16 @@
+// Abre cada página do site e cada tela do painel em computador e celular e anota erro, texto quebrado, travessão, sobra lateral e link morto.
+// PW=<pasta com playwright-core>/x node testes/telas.mjs [url] [pasta para fotos] [filtro]
+import { createRequire } from "node:module"; import { readFileSync } from "node:fs";
+const { chromium } = createRequire(process.env.PW ?? import.meta.url)("playwright-core"), U = process.argv[2] ?? "http://localhost:9008", P = process.argv[3], F = process.argv[4];
+const le = (f, re) => [...readFileSync(new URL(`../${f}`, import.meta.url), "utf8").matchAll(re)].map((m) => m[1]);
+const painel = [...new Set(le("lib/telas.ts", /"(\/painel[^"]*)"/g))], mapa = [...(await (await fetch(`${U}/sitemap.xml`)).text()).matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+const rotas = [...mapa, "/nao-existe", ...painel].filter((r) => !F || r.includes(F)), elos = new Set(mapa); let ruim = 0;
+const b = await chromium.launch({ channel: "chrome" });
+const um = async (w, tema, lista) => { const x = await b.newContext({ viewport: { width: w, height: w < 500 ? 812 : 900 }, reducedMotion: "reduce" }); if (tema) await x.addCookies([{ name: "cr_tema", value: tema, url: U }]); const p = await x.newPage(), e = []; if (U.includes("localhost")) await p.route(/sistemas\.estevamsouza/, (r) => r.abort()); p.on("pageerror", (z) => e.push(z.message.slice(0, 200))); p.on("console", (m) => m.type() === "error" && !/sistemas\.estevam|ERR_FAILED|404/.test(m.text() + m.location().url) && e.push(m.text().slice(0, 220)));
+  for (const r of lista) { try { await p.goto(U + r, { waitUntil: "domcontentloaded", timeout: 20000 }); await p.locator("h1").first().waitFor({ timeout: 15000 }); await p.waitForTimeout(350);
+    const v = await p.evaluate(() => { const t = document.querySelector("main").innerText, m = t.match(/.{0,24}(NaN|undefined|Infinity|\[object|null|[—–]).{0,24}/); return { sobra: document.documentElement.scrollWidth - innerWidth, texto: m?.[0], h1: document.querySelectorAll("h1").length, pequeno: [...document.querySelectorAll("main button, main a.bt")].filter((q) => { const c = q.getBoundingClientRect(); return c.width && c.height < 24; }).length, elos: [...document.querySelectorAll("a[href^='/']")].map((a) => a.getAttribute("href").split(/[?#]/)[0]) }; }); v.elos.forEach((q) => elos.add(q)); delete v.elos;
+    if (v.sobra > 0 || v.texto || v.h1 !== 1 || v.pequeno || e.length) { ruim++; console.log(w, r, JSON.stringify(v), e.splice(0).join(" | ")); } if (P) await p.screenshot({ path: `${P}/${w}${tema ?? ""}${r.replace(/[^a-z0-9]+/gi, "-")}.png`, fullPage: w < 500 }); } catch (z) { ruim++; console.log(w, r, "FALHOU", z.message.slice(0, 160)); } } await x.close(); };
+const corta = (l, n) => Array.from({ length: n }, (_, i) => l.filter((_, k) => k % n === i));
+await Promise.all([...corta(rotas, 3).map((l) => um(1440, null, l)), ...corta(rotas, 3).map((l) => um(375, null, l)), um(1441, "escuro", painel)]); await b.close();
+const q = [...elos]; for (let i = 0; i < q.length; i += 12) await Promise.all(q.slice(i, i + 12).map(async (h) => { const s = (await fetch(U + h, { redirect: "manual" })).status; if (s !== 200) { ruim++; console.log("link", h, s); } }));
+console.log(`${rotas.length} rotas, ${q.length} links, ${ruim} problemas`); process.exitCode = ruim ? 1 : 0;

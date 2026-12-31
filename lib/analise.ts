@@ -1,0 +1,31 @@
+/** Comparação de textos por regra fixa, sem inteligência artificial. */
+export const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const raiz = (p: string) => (p.length > 4 ? p.replace(/(oes|aes)$/, 'ao').replace(/(?<=[rz])es$/, '').replace(/s$/, '') : p);
+const quebra = (t: string) => semAcento(t).split(/[^a-z0-9+#.]+/).map((p) => p.replace(/^\.+|\.+$/g, '')).filter(Boolean).map(raiz);
+/** Procura a palavra ou expressão inteira: "ti" não casa com "time". */
+export function achador(texto: string) { const base = ` ${quebra(texto).join(' ')} `; return (termo: string) => { const q = quebra(termo).join(' '); return !!q && base.includes(` ${q} `); }; }
+export const CHAVOES = ['proativo', 'proativa', 'dinâmico', 'dinâmica', 'apaixonado por', 'apaixonada por', 'fora da caixa', 'vasta experiência', 'foco em resultados', 'focado em resultados', 'focada em resultados', 'trabalho em equipe', 'resiliente', 'mindset', 'mão na massa', 'guru', 'ninja', 'agregar valor', 'perfil analítico'];
+export const chavoesEm = (t: string) => { const tem = achador(t); return CHAVOES.filter(tem); };
+const VAZIAS = new Set(quebra(`a o as os um uma uns umas de da do das dos em no na nos nas por para pra com sem sob sobre entre ate e ou que se nao mais menos muito como quando onde qual quais quem seu sua seus suas nosso nossa nossos nossas este esta esse essa isso isto aquele ao aos pela pelo pelas pelos ser estar ter ha foi sao sera tambem ja so todo toda todos todas cada outro outra outros outras voce voces nos eles elas lhe me te vai vamos pode podem deve devem ira
+ the of and or to in for with on at by from an is are be as we you your our will have has this that it their who
+ vaga empresa trabalho trabalhar area atividade responsabilidade requisito desejavel obrigatorio diferencial beneficio experiencia conhecimento vivencia habilidade capacidade candidato profissional atuacao atuar buscar busca buscamos procurar procuramos oferecemos garantir realizar apoiar participar desenvolver acompanhar ano anos mes dia dias hora horas bom boa boas bons novo nova novos novas forma sendo etc vale plano saude odontologico refeicao alimentacao transporte seguro vida auxilio salario contratacao clt pj presencial hibrido remoto local cidade segunda sexta horario brasil sao paulo rio principal principais descricao perfil dado time equipe pessoa pessoas oportunidade cargo funcao superior completo cursando formacao ensino inscricao inscreva processo seletivo etapa junto dentro alem atraves partir uso utilizar fazer dominio solido solida avancado avancada intermediario basico facilidade interesse
+ experience knowledge skill skills work team job role company ability strong years looking plus benefits required requirements`));
+const CONHECIDOS = 'excel,power bi,sql,python,sap,totvs,protheus,tableau,looker,java,javascript,typescript,react,node,angular,vue,php,kotlin,swift,docker,kubernetes,aws,azure,google cloud,linux,git,scrum,kanban,agile,ágil,figma,photoshop,illustrator,indesign,autocad,revit,solidworks,inglês,espanhol,francês,libras,crm,erp,salesforce,hubspot,seo,google ads,meta ads,google analytics,copywriting,contabilidade,controladoria,dre,fluxo de caixa,orçamento,conciliação bancária,auditoria,compliance,lgpd,logística,estoque,compras,negociação,prospecção,vendas,pós-venda,atendimento,recrutamento e seleção,folha de pagamento,treinamento,liderança,gestão de projetos,gestão de pessoas,indicadores,kpi,okr,machine learning,estatística,etl,data warehouse,api,rest,cibersegurança,itil,redes,active directory,suporte técnico,helpdesk,nr10,manutenção preventiva,lean,six sigma,5s,iso 9001,enfermagem,pedagogia,jurídico,contratos,licitação,power query,vba,google sheets,looker studio,snowflake,databricks,spark,airflow,mongodb,postgresql,mysql,oracle'.split(',');
+export type Termo = { termo: string; vezes: number; tem: boolean };
+/** Termos da vaga por contagem e por uma lista de ferramentas conhecidas. Sem adivinhar: só entra o que está escrito nela. */
+export function compararVaga(vaga: string, perfil: string, ignorar: string[] = []): { termos: Termo[]; cobre: number } {
+  const n: Map<string, { mostra: string; vezes: number; peso: number }> = new Map(), fora = new Set(ignorar.map((x) => quebra(x).join(' ')));
+  const põe = (chave: string, mostra: string, peso: number) => { const x = n.get(chave); if (x) { x.vezes++; x.peso = Math.max(x.peso, peso); } else n.set(chave, { mostra, vezes: 1, peso }); };
+  const na = achador(vaga); const base = ` ${quebra(vaga).join(' ')} `;
+  for (const c of CONHECIDOS) if (na(c)) { const k = quebra(c).join(' '); const i = semAcento(vaga).indexOf(semAcento(c)), igual = semAcento(vaga).length === vaga.length && i >= 0; n.set(k, { mostra: igual ? vaga.slice(i, i + c.length) : c, vezes: base.split(` ${k} `).length - 1, peso: 5 }); }
+  const dentro = (k: string) => Array.from(n.keys()).some((x) => x.includes(' ') && ` ${x} `.includes(` ${k} `)); const achados: typeof n = new Map(n);
+  for (const frase of vaga.split(/[\n;:!?•]|[.,()](?=\s|$)/)) {
+    const ps = frase.trim().split(/[^\p{L}\p{N}+#./-]+/u).map((p) => p.replace(/^[.\-/]+|[.\-/]+$/g, '')).filter(Boolean);
+    ps.forEach((p, j) => { const k = quebra(p).join(' '); if (!k || k.length < 2 || VAZIAS.has(k) || /^[\d./-]+$/.test(k) || achados.has(k) || (dentro(k) && !n.has(k))) return; põe(k, p, /[A-Z].*[A-Z0-9]|[a-z][A-Z]|[+#]/.test(p) ? 4 : j > 0 && /^[A-Z]/.test(p) ? 2 : 0);
+      const q = ps[j + 1] && quebra(ps[j + 1]).join(' '); if (q && !VAZIAS.has(q) && q.length > 3 && k.length > 3) põe(`${k} ${q}`, `${p} ${ps[j + 1]}`.toLowerCase(), 0); });
+  }
+  const tem = achador(perfil); let l = Array.from(n, ([k, x]) => ({ k, ...x })).filter((x) => !fora.has(x.k) && (x.peso >= 2 || x.vezes >= 2));
+  l = l.filter((x) => x.k.includes(' ') || x.peso >= 4 || !l.some((y) => y.k.includes(' ') && y.vezes >= x.vezes && ` ${y.k} `.includes(` ${x.k} `)));
+  const termos = l.sort((a, b) => b.peso + b.vezes * 1.5 - (a.peso + a.vezes * 1.5) || a.mostra.localeCompare(b.mostra)).slice(0, 28).map((x) => ({ termo: x.mostra, vezes: x.vezes, tem: tem(x.mostra) }));
+  return { termos, cobre: termos.length ? Math.round((termos.filter((t) => t.tem).length / termos.length) * 100) : 0 };
+}
